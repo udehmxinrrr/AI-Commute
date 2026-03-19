@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Service Providers</title>
+    {% load static %}
+
+    <style>
+        route-tag {
+            background: #fff5e6;
+            color: #e69500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #000000;
+        }
+
+        .card {
+            border: 3px solid #eee;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: left;
+            transition: transform 0.2s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .imp{
+            padding: 10px 150px;
+
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 12%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #000000;
+        }
+
+         .nav-links a, .label {
+            font-family: "Baskervville", serif;
+            color: #ffa500;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo {
+            font-family: "DM Serif Display", serif;
+            color: #000000;
+            font-size: 1.5rem;
+            text-transform: capitalize;
+            text-decoration: none;
+
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffa500;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #000000;
+        }
+    </style>
+
+</head>
+<body>
+
+     <nav>
+        <div class="logo">AI Commute</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'maps' %}">Maps</a></li>
+            <li><a href="{% url 'service_providers' %}">Service Providers</a></li>
+            <li><a href="{% url 'make_a_trip' %}">Make a Trip</a></li>
+        </ul>
+    </nav>
+
+     <div class="imp">
+        <h1 class="section-title">Commuter Service Providers</h1>
+        <p style="text-align: center; color: #666;">Reliable transport partners across the city of Nairobi.</p>
+
+        <section class="imp">
+             <div class="card-grid">
+                <div class="card">
+                    <span class="label">Public Bus (Sacco)</span>
+                    <h2>Super Metro</h2>
+                    <p>Renowned for discipline and efficiency. Offering clean, scheduled services across major highways.</p>
+                    <div class="route-tag">Routes: Kikuyu, Ngong, Thika Rd, Kitengela</div>
+                </div>
+             </div>
+        </section>
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Premium Shuttle</span>
+                <h2>Double M</h2>
+                <p>A classic choice for commuters seeking fixed-rate, comfortable city travel with designated stops.</p>
+                <div class="route-tag">Routes: Komarock, Buruburu, Kangemi</div>
+            </div>
+        </section>
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Digital Hail</span>
+                <h2>Uber / Bolt / Little</h2>
+                <p>On-demand private commuting for individuals and small groups seeking point-to-point convenience.</p>
+                <div class="route-tag">Routes: Citywide (Dynamic)</div>
+            </div>
+        </section>
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Railway</span>
+                <h2>Kenya Railways (Commuter)</h2>
+                <p>The fastest way to beat traffic during peak hours using the modern DMU trains.</p>
+                <div class="route-tag">Routes: Syokimau, Embakasi, Ruiru, Kikuyu</div>
+            </div>
+        </section>
+
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Bus Rapid Transit</span>
+                <h2>Metro Trans</h2>
+                <p>Modern fleet with wide coverage in the Eastern and Northern suburbs of Nairobi.</p>
+                <div class="route-tag">Routes: Kasarani, Mwiki, Utawala</div>
+            </div>
+        </section>
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Corporate Hire</span>
+                <h2>SWVL / Shuttle Services</h2>
+                <p>Pre-booked executive seating for professional commuters seeking a premium experience.</p>
+                <div class="route-tag">Routes: Westlands, Upperhill, CBD</div>
+            </div>
+        </section>
+
+
+    </div>
+    <br><br>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCommute - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    {% load static %}
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Baskervville", serif;
+            font-weight: 400;
+            font-style: normal;
+            background-color: #ffffff;
+            color: #333;
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 12%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #000000;
+
+        }
+
+
+        h1, h2, h3, .logo {
+            font-family: "DM Serif Display", serif;
+            font-weight: 400;
+            font-style: normal;
+            color: #000000;
+        }
+
+
+        .nav-links a, .label {
+            font-family: "Baskervville", serif;
+            color: #ffa500;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo {
+            font-family: "DM Serif Display", serif;
+            color: #000000;
+            font-size: 1.5rem;
+            text-transform: capitalize;
+            text-decoration: none;
+
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffa500;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #000000;
+        }
+
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+
+        }
+
+        h1 {
+            color: #000000;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 1.2rem;
+
+        }
+
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+
+        }
+
+
+        h2 {
+            color: #000000;
+        }
+
+        .label {
+            color: #ffa500; /* Orange Labels */
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #000000;
+            margin-top: 50px;
+            font-size: 0.9rem;
+
+        }
+
+        .map-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-family: "DM Serif Display", serif;
+    }
+
+        #map-wrapper {
+            border: 1px #000000;
+            border-radius: 16px;
+            padding: 5px;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+
+        #map {
+            height: 700px;
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+
+        }
+
+        route-tag {
+            background: #fff5e6;
+            color: #e69500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #000000;
+        }
+
+        .card {
+            border: 3px solid #eee;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: left;
+            transition: transform 0.2s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .imp{
+            padding: 10px 150px;
+
+        }
+
+
+        .booking-section {
+            padding: 10px 300px;
+            margin-top: 50px;
+        }
+
+
+        .booking-card {
+            border: 3px solid #eee;
+            border-radius: 40px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+            width: 100%;
+            height: 550px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centers content vertically in the 450px space */
+            padding: 80px;           /* Equal padding on all sides */
+            box-sizing: border-box;  /* Ensures padding doesn't break the 450px height */
+        }
+
+        .booking-input {
+            width: 100%;
+            padding: 30px 60px; /* Symmetrical internal padding */
+            border: 1px solid #000;
+            border-radius: 30px;
+            font-family: 'Baskervville', serif;
+            box-sizing: border-box; /* Crucial for equal left/right alignment */
+        }
+
+    </style>
+</head>
+
+    <!-- AI Chatbot -->
+<div id="chatbot-container" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    font-family: 'Baskervville', serif;
+">
+
+    <div id="chat-header" style="
+        background: #ffa500;
+        color: white;
+        padding: 10px;
+        border-radius: 10px 10px 0 0;
+        cursor: pointer;
+        font-weight: bold;
+    ">
+        AI Commute Assistant
+    </div>
+
+    <div id="chat-body" style="
+        display: none;
+        background: white;
+        border: 1px solid #ccc;
+        height: 350px;
+        overflow-y: auto;
+        padding: 10px;
+    "></div>
+
+    <div id="chat-input-area" style="
+        display: none;
+        border: 1px solid #ccc;
+        border-top: none;
+        padding: 10px;
+        background: white;
+    ">
+        <input id="chat-input" type="text" placeholder="Ask me anything..."
+            style="width: 75%; padding: 5px;">
+        <button onclick="sendMessage()" style="
+            background: #ffa500;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+        ">Send</button>
+    </div>
+
+</div>
+<body>
+
+    <nav>
+        <div class="logo">AI Commute</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'maps' %}">Maps</a></li>
+            <li><a href="{% url 'service_providers' %}">Service Providers</a></li>
+            <li><a href="{% url 'make_a_trip' %}">Make a Trip</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to AI Commute</h1>
+        <p>Helping you move around Nairobi with ease!</p>
+        <div class="container">
+                <span class="label">AI Commute</span>
+                <h2>About AI Commute</h2>
+                <p>AI Commute is an online city commuter service linking commuter service providers with their clients across the city. AI Commute makes moving round the city easier, faster, convenient and hassle-free! AI Commute provides information on commuter service providers, the routes the ply, the fastest routes and service providers to a destination and the convenience of booking a seat on a bus in advance.</p>
+        </div>
+        <br><br>
+    </section>
+
+
+
+    <div>
+        <h1 class="map-title">Interactive Map of Nairobi</h1>
+        <div id="map-wrapper">
+            <div id="map"></div>
+        </div>
+    </div>
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+            // Initialize map
+            const map = L.map('map').setView([-1.286389, 36.817223], 13);
+
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            const marker = L.marker([-1.286389, 36.817223]).addTo(map);
+            marker.bindPopup("<b>Nairobi City Center</b>").openPopup();
+
+            // Force refresh to ensure map tiles fill the container correctly
+            setTimeout(function() {
+                map.invalidateSize();
+            }, 200);
+        </script>
+    <br><br><br>
+
+    <section class="booking-section">
+    <h1 class="section-title">Where Will You be Heading Today?</h1>
+
+    <div class="booking-card">
+        <form id="travel-form">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 25px;">
+                <div>
+                    <span class="label">Departure Point</span>
+                    <input type="text" id="departure" class="booking-input" placeholder="e.g. CBD">
+                </div>
+                <div>
+                    <span class="label">Destination</span>
+                    <input type="text" id="destination" class="booking-input" placeholder="e.g. Westlands">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <span class="label">Commuter Service Provider</span>
+                <select id="provider" class="booking-input" style="background: white;">
+                    <option value="" disabled selected>Select a provider...</option>
+                    <option value="super-metro">Super Metro</option>
+                    <option value="double-m">Double M</option>
+                    <option value="uber-bolt">Uber / Bolt / Little</option>
+                </select>
+            </div>
+
+            <div style="background: #fff5e6; padding: 25px; border-radius: 30px; border: 1px solid #ffa500; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span class="label" style="margin: 0;">Estimated Fare</span>
+                    <h2 id="fare-display" style="margin: 0; color: #000;">KES 0.00</h2>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <button type="button" class="btn-pay" style="background-color: #ffa500; color: white; border: none; padding: 12px 25px; border-radius: 5px; cursor: pointer; font-weight: bold; font-family: 'Baskervville', serif;">
+                        Agree to Pay
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    </section>
+
+    <script>
+        const fareDisplay = document.getElementById('fare-display');
+        const destinationInput = document.getElementById('destination');
+        const providerSelect = document.getElementById('provider');
+
+        // Simple pricing logic
+        const providerRates = {
+            'super-metro': 1.0,
+            'double-m': 1.2,
+            'uber-bolt': 2.5, // Digital hails are more expensive
+            'krc': 0.7,       // Trains are cheapest
+            'metro-trans': 0.9
+        };
+
+        function updateFare() {
+            const destination = destinationInput.value.trim();
+            const provider = providerSelect.value;
+
+            if (!destination || !provider) {
+                fareDisplay.innerText = "KES 0.00";
+                return;
+            }
+
+            // Generate a pseudo-random fare based on the length of the destination name
+            // (In a real app, this would come from a database or distance API)
+            let baseFare = (destination.length * 10) + 30;
+            let multiplier = providerRates[provider] || 1.0;
+            let totalFare = Math.round(baseFare * multiplier / 5) * 5; // Round to nearest 5
+
+            fareDisplay.innerText = `KES ${totalFare}.00`;
+        }
+
+        // Trigger update whenever these fields change
+        destinationInput.addEventListener('input', updateFare);
+        providerSelect.addEventListener('change', updateFare);
+    </script>
+
+    <br><br><br><br><br><br><br><br><br>
+
+
+
+    <div class="imp">
+        <h1 class="section-title">Commuter Service Providers</h1>
+        <p style="text-align: center; color: #666;">Reliable transport partners across the city of Nairobi.</p>
+
+        <section class="imp">
+             <div class="card-grid">
+                <div class="card">
+                    <span class="label">Public Bus (Sacco)</span>
+                    <h2>Super Metro</h2>
+                    <p>Renowned for discipline and efficiency. Offering clean, scheduled services across major highways.</p>
+                    <div class="route-tag">Routes: Kikuyu, Ngong, Thika Rd, Kitengela</div>
+                </div>
+             </div>
+        </section>
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Premium Shuttle</span>
+                <h2>Double M</h2>
+                <p>A classic choice for commuters seeking fixed-rate, comfortable city travel with designated stops.</p>
+                <div class="route-tag">Routes: Komarock, Buruburu, Kangemi</div>
+            </div>
+        </section>
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Digital Hail</span>
+                <h2>Uber / Bolt / Little</h2>
+                <p>On-demand private commuting for individuals and small groups seeking point-to-point convenience.</p>
+                <div class="route-tag">Routes: Citywide (Dynamic)</div>
+            </div>
+        </section>
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Railway</span>
+                <h2>Kenya Railways (Commuter)</h2>
+                <p>The fastest way to beat traffic during peak hours using the modern DMU trains.</p>
+                <div class="route-tag">Routes: Syokimau, Embakasi, Ruiru, Kikuyu</div>
+            </div>
+        </section>
+
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Bus Rapid Transit</span>
+                <h2>Metro Trans</h2>
+                <p>Modern fleet with wide coverage in the Eastern and Northern suburbs of Nairobi.</p>
+                <div class="route-tag">Routes: Kasarani, Mwiki, Utawala</div>
+            </div>
+        </section>
+
+
+        <section class="imp">
+            <div class="card">
+                <span class="label">Corporate Hire</span>
+                <h2>SWVL / Shuttle Services</h2>
+                <p>Pre-booked executive seating for professional commuters seeking a premium experience.</p>
+                <div class="route-tag">Routes: Westlands, Upperhill, CBD</div>
+            </div>
+        </section>
+
+
+    </div>
+    <br><br>
+
+
+    <footer>
+        <br><br><br>
+        &copy; 2026 Service Connect. All rights reserved.
+         <br><br><br>
+    </footer>
+
+
+    <script>
+    const chatHeader = document.getElementById("chat-header");
+    const chatBody = document.getElementById("chat-body");
+    const chatInputArea = document.getElementById("chat-input-area");
+
+    chatHeader.onclick = () => {
+        const isVisible = chatBody.style.display === "block";
+        chatBody.style.display = isVisible ? "none" : "block";
+        chatInputArea.style.display = isVisible ? "none" : "block";
+    };
+
+    function appendMessage(sender, message) {
+        const msgDiv = document.createElement("div");
+        msgDiv.innerHTML = `<strong>${sender}:</strong> ${message}`;
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById("chat-input");
+        const message = input.value;
+
+        if (!message) return;
+
+        appendMessage("You", message);
+        input.value = "";
+
+        const response = await fetch("/chatbot/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCSRFToken()
+            },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+        appendMessage("AI", data.reply);
+    }
+
+    function getCSRFToken() {
+        return document.cookie.split('; ')
+            .find(row => row.startsWith('csrftoken'))
+            ?.split('=')[1];
+    }
+</script>
+
+</body>
+</html>

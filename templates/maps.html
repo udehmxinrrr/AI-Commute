@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Maps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    {% load static %}
+
+    <style>
+        .map-title {
+        text-align: center;
+        margin-bottom: 20px;
+        font-family: "DM Serif Display", serif;
+    }
+
+        #map-wrapper {
+            border: 1px #000000;
+            border-radius: 16px;
+            padding: 5px;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+
+        #map {
+            height: 700px;
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 12%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #000000;
+        }
+
+         .nav-links a, .label {
+            font-family: "Baskervville", serif;
+            color: #ffa500;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .logo {
+            font-family: "DM Serif Display", serif;
+            color: #000000;
+            font-size: 1.5rem;
+            text-transform: capitalize;
+            text-decoration: none;
+
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffa500;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #000000;
+        }
+    </style>
+
+</head>
+<body>
+
+   <nav>
+       <div class="logo">AI Commute</div>
+       <ul class="nav-links">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'maps' %}">Maps</a></li>
+            <li><a href="{% url 'service_providers' %}">Service Providers</a></li>
+            <li><a href="{% url 'make_a_trip' %}">Make a Trip</a></li>
+        </ul>
+    </nav>
+
+     <div>
+        <h1 class="map-title">Interactive Map of Nairobi</h1>
+        <div id="map-wrapper">
+            <div id="map"></div>
+        </div>
+    </div>
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+            // Initialize map
+            const map = L.map('map').setView([-1.286389, 36.817223], 13);
+
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            const marker = L.marker([-1.286389, 36.817223]).addTo(map);
+            marker.bindPopup("<b>Nairobi City Center</b>").openPopup();
+
+            // Force refresh to ensure map tiles fill the container correctly
+            setTimeout(function() {
+                map.invalidateSize();
+            }, 200);
+        </script>
+        <br><br><br>
+
+</body>
+</html>
